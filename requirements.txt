@@ -1,0 +1,10 @@
+requests>=2.28
+reportlab>=3.6
+dnspython>=2.4
+# Optional, only for --browser with Playwright:
+# playwright>=1.40
+# then run: playwright install chromium
+# Optional, only for --ai with Anthropic (OpenAI works with requests alone):
+# anthropic>=0.25
+# Optional external-tool helpers (installed by reconone --install-tools,
+# never by a normal run): wafw00f, arjun

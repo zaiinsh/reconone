@@ -1,0 +1,2640 @@
+{
+  "tool": "ReconOne",
+  "version": "1.2.0",
+  "domain": "example.com",
+  "generated_utc": "2026-11-21 09:06:02",
+  "config_source": "built-in defaults",
+  "browser_flag": false,
+  "ai_flag": false,
+  "active_flag": false,
+  "browser": {
+    "status": "skipped",
+    "engine": null,
+    "error": null,
+    "note": "Browser rendering not requested. Run with --browser to try it.",
+    "network_calls": [],
+    "dynamic_endpoints": {},
+    "params": {},
+    "rendered_title": "",
+    "url": "https://example.com/"
+  },
+  "ai": {
+    "status": "skipped",
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "error": null,
+    "note": "AI not requested. Run with --ai and an AI key to enable it.",
+    "business_explanation": "",
+    "owner_binding_explanation": "",
+    "lead_enrichment": [],
+    "duplicate_notes": ""
+  },
+  "diff": null,
+  "scope": {
+    "source": "assumed defaults (no policy supplied)",
+    "in_scope": [
+      "https://example.com and its subdomains (assumed, verify against the real program policy)"
+    ],
+    "out_of_scope": [
+      "Anything not listed here (assumed, verify against the real program policy)"
+    ],
+    "safe_harbor": false,
+    "safe_harbor_text": "unknown - no policy supplied, do not assume safe harbor",
+    "bounty_tiers": [],
+    "bounty_amounts": [],
+    "status": "ok",
+    "detail": "assumed",
+    "error": null
+  },
+  "tools": {
+    "tools": [
+      {
+        "name": "subfinder",
+        "purpose": "Subdomain enumeration (passive)",
+        "installed": false,
+        "path": "",
+        "version": "",
+        "install": {
+          "go": "go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest"
+        }
+      },
+      {
+        "name": "amass",
+        "purpose": "Subdomain enumeration (passive)",
+        "installed": false,
+        "path": "",
+        "version": "",
+        "install": {
+          "apt": "amass",
+          "go": "go install -v github.com/owasp-amass/amass/v4/cmd/amass@latest"
+        }
+      },
+      {
+        "name": "httpx",
+        "purpose": "Live host probing, tech detection",
+        "installed": false,
+        "path": "",
+        "version": "",
+        "install": {
+          "go": "go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest"
+        }
+      },
+      {
+        "name": "naabu",
+        "purpose": "Port scanning (active only)",
+        "installed": false,
+        "path": "",
+        "version": "",
+        "install": {
+          "go": "go install -v github.com/projectdiscovery/naabu/v2/cmd/naabu@latest"
+        }
+      },
+      {
+        "name": "nmap",
+        "purpose": "Port scanning (active only)",
+        "installed": true,
+        "path": "/usr/bin/nmap",
+        "version": "Nmap version 7.94SVN ( https://nmap.org )",
+        "install": {
+          "apt": "nmap"
+        }
+      },
+      {
+        "name": "katana",
+        "purpose": "Crawling",
+        "installed": false,
+        "path": "",
+        "version": "",
+        "install": {
+          "go": "go install -v github.com/projectdiscovery/katana/cmd/katana@latest"
+        }
+      },
+      {
+        "name": "gau",
+        "purpose": "Historical URLs (getallurls)",
+        "installed": false,
+        "path": "",
+        "version": "",
+        "install": {
+          "go": "go install -v github.com/lc/gau/v2/cmd/gau@latest"
+        }
+      },
+      {
+        "name": "ffuf",
+        "purpose": "Directory/file brute-force (active only)",
+        "installed": false,
+        "path": "",
+        "version": "",
+        "install": {
+          "apt": "ffuf",
+          "go": "go install -v github.com/ffuf/ffuf/v2@latest"
+        }
+      },
+      {
+        "name": "whatweb",
+        "purpose": "Technology fingerprinting",
+        "installed": false,
+        "path": "",
+        "version": "",
+        "install": {
+          "apt": "whatweb"
+        }
+      },
+      {
+        "name": "wafw00f",
+        "purpose": "WAF detection",
+        "installed": false,
+        "path": "",
+        "version": "",
+        "install": {
+          "pip": "wafw00f",
+          "apt": "wafw00f"
+        }
+      },
+      {
+        "name": "arjun",
+        "purpose": "Hidden-parameter discovery (active only)",
+        "installed": false,
+        "path": "",
+        "version": "",
+        "install": {
+          "pip": "arjun"
+        }
+      },
+      {
+        "name": "x8",
+        "purpose": "Hidden-parameter discovery (active only)",
+        "installed": false,
+        "path": "",
+        "version": "",
+        "install": {
+          "other": "cargo install x8  (needs Rust/cargo; no apt/go package)"
+        }
+      },
+      {
+        "name": "whois",
+        "purpose": "WHOIS lookups",
+        "installed": false,
+        "path": "",
+        "version": "",
+        "install": {
+          "apt": "whois"
+        }
+      },
+      {
+        "name": "dig",
+        "purpose": "DNS records (part of dnsutils/bind9-dnsutils)",
+        "installed": true,
+        "path": "/usr/bin/dig",
+        "version": "Invalid option: --version",
+        "install": {
+          "apt": "dnsutils"
+        }
+      },
+      {
+        "name": "playwright",
+        "purpose": "Browser rendering for --browser (needs Chromium too)",
+        "installed": false,
+        "path": "",
+        "version": "",
+        "install": {
+          "pip": "playwright",
+          "other": "playwright install chromium  (after pip install playwright)"
+        }
+      },
+      {
+        "name": "dnspython",
+        "purpose": "Full DNS record queries (A/AAAA/MX/TXT/NS/SRV)",
+        "installed": true,
+        "path": "",
+        "version": "",
+        "install": {
+          "pip": "dnspython"
+        }
+      }
+    ],
+    "installed": [
+      "nmap",
+      "dig",
+      "dnspython"
+    ],
+    "missing": [
+      "subfinder",
+      "amass",
+      "httpx",
+      "naabu",
+      "katana",
+      "gau",
+      "ffuf",
+      "whatweb",
+      "wafw00f",
+      "arjun",
+      "x8",
+      "whois",
+      "playwright"
+    ],
+    "summary": "3 of 16 optional tools installed"
+  },
+  "parallel_workers": 6,
+  "assets": {
+    "domain": "example.com",
+    "subdomains": [
+      "a.example.com",
+      "admin.example.com",
+      "alto.example.com",
+      "api.example.com",
+      "app.example.com",
+      "auth.example.com",
+      "bb.example.com",
+      "bitbucket.example.com",
+      "blog.example.com",
+      "cdn.example.com",
+      "cuatro.example.com",
+      "dev.example.com",
+      "docs.example.com",
+      "dos.example.com",
+      "enlaces.example.com",
+      "es.example.com",
+      "example.com",
+      "files.example.com",
+      "indexer.example.com",
+      "kc.example.com",
+      "m.example.com",
+      "mail.example.com",
+      "moonlet.example.com",
+      "nzb.example.com",
+      "ok.example.com",
+      "other.example.com",
+      "otra.example.com",
+      "path.example.com",
+      "portal.example.com",
+      "primero.example.com",
+      "products.example.com",
+      "proxy.example.com",
+      "r.example.com",
+      "s1.example.com",
+      "sec.example.com",
+      "shop.example.com",
+      "staging.example.com",
+      "static.example.com",
+      "status.example.com",
+      "support.example.com",
+      "test.example.com",
+      "tres.example.com",
+      "tv.example.com",
+      "uno.example.com",
+      "webui.example.com",
+      "www.example.com"
+    ],
+    "subdomain_source": "union of crt.sh (6); other CT source(s) failed, see errors; +28 observed in archive URLs (urlscan.io/OTX)",
+    "ips": [
+      "198.18.134.181"
+    ],
+    "dns_error": null,
+    "tls": {
+      "ok": true,
+      "subject": "example.com",
+      "issuer": "Hatch",
+      "not_after": "Jan  1 00:00:00 4096 GMT",
+      "sans": [
+        "example.com"
+      ],
+      "error": null,
+      "method": "proxy-CONNECT"
+    },
+    "homepage": {
+      "url": "https://example.com/",
+      "status": 200,
+      "ok": true,
+      "error": null,
+      "title": "Example Domain",
+      "headers": {
+        "Date": "Sat, 21 Nov 2026 09:05:04 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "CF-RAY": "a5de87d54cce1efa-EWR",
+        "Server": "cloudflare",
+        "last-modified": "Thu, 19 Nov 2026 22:10:26 GMT",
+        "allow": "GET, HEAD",
+        "Age": "8937",
+        "cf-cache-status": "HIT",
+        "Content-Encoding": "br",
+        "Transfer-Encoding": "chunked"
+      }
+    },
+    "robots": "",
+    "sitemap_urls": [],
+    "tech_stack": [
+      "Server: cloudflare",
+      "Cloudflare (header evidence)"
+    ],
+    "status": "partial",
+    "errors": [
+      "CertSpotter failed: HTTP 404",
+      "BufferOver failed: connection error: HTTPSConnectionPool(host='dns.bufferover.run', port=443): Max retries exceeded with url: /dns?q=.example.com (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed c"
+    ]
+  },
+  "jsapi": {
+    "endpoints": {},
+    "params": {},
+    "secret_hits": [],
+    "js_files": [],
+    "openapi": [],
+    "graphql": [],
+    "status": "ok",
+    "errors": []
+  },
+  "urls": {
+    "crawled": [
+      "https://example.com/"
+    ],
+    "sitemap_urls": [],
+    "robots_paths": [],
+    "archive_urls": [],
+    "status": "partial",
+    "errors": [
+      "Wayback CDX failed: timeout after 8s",
+      "Common Crawl CC-MAIN-2025-30-index failed: HTTP 404",
+      "Common Crawl CC-MAIN-2025-18-index failed: HTTP 404"
+    ],
+    "archive_source": "Wayback CDX + Common Crawl (both failed, see errors)"
+  },
+  "business": {
+    "roles": [],
+    "data_objects": [
+      "document"
+    ],
+    "lifecycle_states": [],
+    "owner_binding_candidates": [],
+    "endpoint_groups": {},
+    "notes": [
+      "Roles and objects are inferred from endpoint names and page text, not from an authenticated session.",
+      "Owner-binding candidates are paths with an ID in the URL. Each one needs a two-account live test to confirm or rule out, which is outside this passive first step.",
+      "Lifecycle states are the transitions to test live later: create, share, revoke, rotate, delete."
+    ]
+  },
+  "leads": [],
+  "duplicates": {
+    "known_patterns": [
+      {
+        "pattern": "token survives password rotation",
+        "class": "CWE-613",
+        "note": "Check token lifecycle: old tokens must stop working after rotation."
+      },
+      {
+        "pattern": "token survives account deactivation",
+        "class": "CWE-613",
+        "note": "Check token lifecycle: old tokens must stop working after deactivation."
+      },
+      {
+        "pattern": "IDOR / owner binding failure",
+        "class": "CWE-639",
+        "note": "Check object IDs in URLs: one user must not read another user's object."
+      },
+      {
+        "pattern": "secret in client-side JavaScript",
+        "class": "CWE-798",
+        "note": "Check JS bundles for hard-coded keys or tokens."
+      },
+      {
+        "pattern": "exposed OpenAPI / Swagger docs",
+        "class": "CWE-200",
+        "note": "Check whether API docs expose internal endpoints or admin operations."
+      },
+      {
+        "pattern": "GraphQL introspection enabled",
+        "class": "CWE-200",
+        "note": "Check whether introspection exposes schema and admin fields."
+      },
+      {
+        "pattern": "CSRF on state-changing endpoint",
+        "class": "CWE-352",
+        "note": "Check whether state changes lack a CSRF token."
+      }
+    ],
+    "matched_patterns": [],
+    "public_searches": [
+      {
+        "source": "DuckDuckGo HTML search",
+        "query": "site:hackerone.com example.com",
+        "status": "failed",
+        "result_count_estimate": 0,
+        "note": "Search failed: HTTP 202. Duplicate status for this source is unknown, not clean."
+      }
+    ],
+    "status": "partial",
+    "errors": [
+      "public search failed, duplicate status unknown for that source"
+    ],
+    "disclaimer": "No duplicate was confirmed by this tool. A lead is only a duplicate when a real disclosed report or advisory matches it. Check HackerOne hacktivity and the program page by hand before submitting any finding."
+  },
+  "coverage": {
+    "rows": [],
+    "row_count": 0,
+    "endpoint_count": 0,
+    "param_count": 0,
+    "role_count": 4,
+    "endpoints_with_proof": 0,
+    "endpoint_coverage_percent": 0.0,
+    "asset_coverage_percent": 100.0,
+    "overall_coverage_percent": 50.0,
+    "formula": "overall = (endpoint coverage + asset coverage) / 2. Endpoint coverage = endpoints with discovery proof / total endpoints. Asset coverage = asset checks with a result / asset checks attempted (DNS, TLS, homepage, subdomains). Role rows are unchecked in this passive step by design.",
+    "unchecked_rows": 0,
+    "note": "100 percent here means 100 percent discovered and recorded, not 100 percent tested. Live role testing is the next step after this report."
+  },
+  "module_status": {
+    "scope": {
+      "status": "ok",
+      "note": "completed",
+      "elapsed_seconds": 0.0
+    },
+    "assets": {
+      "status": "partial",
+      "note": "completed (partial)",
+      "elapsed_seconds": 6.7
+    },
+    "jsapi": {
+      "status": "ok",
+      "note": "completed",
+      "elapsed_seconds": 2.2
+    },
+    "urls": {
+      "status": "partial",
+      "note": "completed (partial)",
+      "elapsed_seconds": 18.5
+    },
+    "business": {
+      "status": "ok",
+      "note": "completed",
+      "elapsed_seconds": 0.0
+    },
+    "ranking": {
+      "status": "ok",
+      "note": "0 lead(s) ranked"
+    },
+    "duplicates": {
+      "status": "partial",
+      "note": "completed (partial)",
+      "elapsed_seconds": 0.8
+    },
+    "coverage": {
+      "status": "ok",
+      "note": "overall coverage 50.0%"
+    },
+    "subdomains": {
+      "status": "partial",
+      "note": "completed (partial)",
+      "elapsed_seconds": 0.1
+    },
+    "jsanalysis": {
+      "status": "partial",
+      "note": "completed (partial)",
+      "elapsed_seconds": 0.0
+    },
+    "params": {
+      "status": "ok",
+      "note": "completed",
+      "elapsed_seconds": 0.0
+    },
+    "authmap": {
+      "status": "ok",
+      "note": "completed",
+      "elapsed_seconds": 17.5
+    },
+    "fingerprint": {
+      "status": "ok",
+      "note": "completed",
+      "elapsed_seconds": 18.4
+    },
+    "emaildns": {
+      "status": "partial",
+      "note": "completed (partial)",
+      "elapsed_seconds": 0.0
+    },
+    "apidiscovery": {
+      "status": "ok",
+      "note": "completed",
+      "elapsed_seconds": 19.2
+    },
+    "livehosts": {
+      "status": "partial",
+      "note": "completed (partial)",
+      "elapsed_seconds": 19.6
+    },
+    "expand": {
+      "status": "ok",
+      "note": "completed",
+      "elapsed_seconds": 1.5
+    },
+    "content": {
+      "status": "ok",
+      "note": "completed",
+      "elapsed_seconds": 22.7
+    },
+    "passive": {
+      "status": "partial",
+      "note": "completed (partial)",
+      "elapsed_seconds": 30.8
+    },
+    "cloud": {
+      "status": "partial",
+      "note": "completed (partial)",
+      "elapsed_seconds": 17.6
+    },
+    "monitor": {
+      "status": "ok",
+      "note": "completed",
+      "elapsed_seconds": 0.0
+    }
+  },
+  "passive": {
+    "whois": {
+      "status": "ok",
+      "method": "RDAP (https://rdap.org/domain/example.com)",
+      "registrar": "RESERVED-Internet Assigned Numbers Authority",
+      "nameservers": [
+        "elliott.ns.cloudflare.com",
+        "hera.ns.cloudflare.com"
+      ],
+      "creation_date": "1995-08-14T04:00:00Z",
+      "expiry_date": "2027-08-13T04:00:00Z",
+      "registrant_org": "RESERVED-Internet Assigned Numbers Authority",
+      "note": "WHOIS via RDAP"
+    },
+    "asn": {
+      "status": "skipped",
+      "ips": [
+        "198.18.134.181"
+      ],
+      "asn": [],
+      "prefixes": [],
+      "note": "bgpview.io unreachable; ASN lookup skipped (see also https://bgp.he.net/ \u2014 recorded URL only, not scraped)"
+    },
+    "ip_ranges": [],
+    "ct_subdomains": [
+      "admin.example.com",
+      "api.example.com",
+      "app.example.com",
+      "blog.example.com",
+      "cdn.example.com",
+      "dev.example.com",
+      "docs.example.com",
+      "example.com",
+      "m.example.com",
+      "mail.example.com",
+      "portal.example.com",
+      "products.example.com",
+      "staging.example.com",
+      "static.example.com",
+      "status.example.com",
+      "support.example.com",
+      "test.example.com",
+      "www.example.com"
+    ],
+    "dork_queries": [
+      "site:example.com inurl:login",
+      "site:example.com inurl:admin",
+      "site:example.com filetype:pdf",
+      "site:example.com filetype:xls OR filetype:xlsx OR filetype:csv",
+      "site:example.com filetype:doc OR filetype:docx",
+      "site:example.com intitle:\"index of\"",
+      "site:example.com inurl:config",
+      "site:example.com inurl:api",
+      "site:example.com \"password\" filetype:txt",
+      "site:example.com inurl:backup OR inurl:bak",
+      "site:example.com intext:\"@ example.com\"",
+      "site:example.com inurl:dashboard",
+      "site:example.com inurl:staging OR inurl:dev",
+      "site:example.com filetype:sql"
+    ],
+    "scanners": {
+      "status": "skipped",
+      "vendors": {
+        "Shodan": "SHODAN_API_KEY",
+        "Censys": "CENSYS_API_ID/CENSYS_API_SECRET",
+        "FOFA": "FOFA_API_KEY",
+        "ZoomEye": "ZOOMEYE_API_KEY"
+      },
+      "results": [],
+      "note": "scanner APIs skipped: no key configured; would use Shodan, Censys, FOFA, ZoomEye if keys were present"
+    },
+    "archive_urls": [
+      "http://admin.example.com/admin/events/",
+      "http://alto.example.com/dos.bin",
+      "http://ok.example.com/no",
+      "https://a.example.com/1.zip",
+      "https://a.example.com/2.zip",
+      "https://a.example.com/4.zipla",
+      "https://a.example.com/fichero.zip",
+      "https://a.example.com/ntfy",
+      "https://admin.example.com/admin/events/login",
+      "https://algowireacademyblog.wordpress.com/",
+      "https://anastasiasissues.wordpress.com/",
+      "https://auth-iron-wallet-app-io-us.pages.dev/",
+      "https://auth.example.com/application/o/switch/",
+      "https://bb.example.com",
+      "https://bitbucket.example.com/rest/api/1.0",
+      "https://ca.yahoo.com/?p=us",
+      "https://calibre-ebook.com/es/download_windows",
+      "https://cdn.example.com/logo",
+      "https://cuatro.example.com/%s",
+      "https://dos.example.com/separadores",
+      "https://enlaces.example.com",
+      "https://es.example.com/ejemplo.iso",
+      "https://example.com/",
+      "https://example.com/1/1?track_id=1035424&pid=1&track_id=1035424&geo=6167865&utm_source=bonafides&utm_medium=&utm_campaign=smarttds&utm_term=index&utm_content=&param1=&param2=&param3=&param4=&param10=1",
+      "https://example.com/a.m3u8analizar",
+      "https://example.com/anime",
+      "https://example.com/anime/episode",
+      "https://example.com/fclient",
+      "https://example.com/file1.nzb",
+      "https://example.com/file2.nzb",
+      "https://example.com/fixer.png",
+      "https://example.com/v1.2.3/tool.sig",
+      "https://facebook.beritanasional.eu.org/",
+      "https://fcri.net/",
+      "https://files.example.com/merechazada",
+      "https://files.example.com/xdebe",
+      "https://funlabo.hatenablog.com/entry/plarail",
+      "https://galiciagerda.wordpress.com/",
+      "https://graziadaily.co.uk/celebrity/news/who-is-jemima-goldsmith-age-career-relationships-explained/",
+      "https://ihet.ens.tn/",
+      "https://indexer.example.com/details/1",
+      "https://indexer.example.com/details/2",
+      "https://indexer.example.com/dl/1.torrent",
+      "https://kc.example.com/realms/home",
+      "https://moonlet.example.com",
+      "https://newsdig.tbs.co.jp/articles/-/3101874?display=1",
+      "https://nomadwax.com/",
+      "https://nzb.example.com/getnzb/abc.nzb",
+      "https://other.example.com:",
+      "https://otra.example.com/fichero",
+      "https://path.example.com/files/f.binlista",
+      "https://path.example.com/membersX",
+      "https://primero.example.com/ejemplo.iso",
+      "https://primero.example.com/ejemplo.isodesactivar",
+      "https://proxy.example.com/xun",
+      "https://r.example.com/r1.mp3",
+      "https://rugoutlet.uk/",
+      "https://s1.example.com/ruta/no",
+      "https://sec.example.com/f.bin.api.example.com",
+      "https://sharonline.co.il/%d7%98%d7%91%d7%a2-%d7%a2%d7%99%d7%a8%d7%95%d7%a0%d7%99/%d7%94%d7%9b%d7%9c%d7%91%d7%99%d7%99%d7%94-%d7%a9%d7%9c-%d7%a7%d7%99%d7%91%d7%95%d7%a5-%d7%92%d7%9c%d7%99%d7%9c-%d7%99%d7%9d/",
+      "https://shop.example.com/pay/s/cancel/abc",
+      "https://shop.example.com/pay/s/success/abc",
+      "https://techcrunch.com/2026/11/19/apple-may-be-developing-its-own-ai-agent-that-runs-your-mac/",
+      "https://tres.example.com/con",
+      "https://tv.example.com:/metadata/mi",
+      "https://tw.yahoo.com/",
+      "https://uno.example.com/",
+      "https://uno.example.com/f.bin",
+      "https://weather.com/",
+      "https://webui.example.com",
+      "https://www.50states.com/",
+      "https://www.dicio.com.br/",
+      "https://www.dicionariodenomesproprios.com.br/",
+      "https://www.example.com/",
+      "https://www.example.com/path/to/myfile.html?key1=value1&key2=value2",
+      "https://www.guampdn.com/",
+      "https://www.huffingtonpost.co.uk/",
+      "https://www.ign.com/articles/south-park-season-29-episode-5-review-we-be-clubbin",
+      "https://www.rochesterfirst.com/",
+      "https://www.ssbwiki.com/Pyra_(SSBU)",
+      "https://www.techradar.com/phones/xiaomi-phones/xiaomi-18-pro-max-review",
+      "https://www.techrepublic.com/article/news-ai-models-civilian-targeting-vals-study/",
+      "https://www.techrepublic.com/article/news-microsoft-agent-framework-pypi-credential-theft/",
+      "https://www.techrepublic.com/article/news-windows-server-2028-preview-security/",
+      "https://www.tvtechnology.com/",
+      "https://www.univers-de-la-deco.fr/",
+      "https://www.yahoo.com/"
+    ],
+    "code_leak_search": {
+      "status": "skipped",
+      "source": "",
+      "hits": [],
+      "note": "code-leak search skipped: no GitHub/GitLab token configured"
+    },
+    "public_docs": {
+      "status": "skipped",
+      "checked": [
+        {
+          "url": "https://example.com/docs",
+          "status": 404,
+          "ok": false,
+          "error": null
+        },
+        {
+          "url": "https://example.com/api-docs",
+          "status": 404,
+          "ok": false,
+          "error": null
+        },
+        {
+          "url": "https://example.com/swagger",
+          "status": 404,
+          "ok": false,
+          "error": null
+        },
+        {
+          "url": "https://example.com/openapi.json",
+          "status": 404,
+          "ok": false,
+          "error": null
+        },
+        {
+          "url": "https://example.com/swagger.json",
+          "status": 404,
+          "ok": false,
+          "error": null
+        },
+        {
+          "url": "https://example.com/redoc",
+          "status": 404,
+          "ok": false,
+          "error": null
+        },
+        {
+          "url": "https://example.com/api/docs",
+          "status": 404,
+          "ok": false,
+          "error": null
+        }
+      ],
+      "postman": {
+        "query": "Postman public workspaces/collections for example.com",
+        "status": "recorded query only",
+        "note": "https://api.postman.com/collections requires an API key; not queried without one"
+      },
+      "note": "no exposed docs path returned 200; Postman recorded as query only"
+    },
+    "tech_hints": [],
+    "breach_data": {
+      "status": "skipped",
+      "note": "Breach-data checks are off by default; enable only where explicitly in scope and legally permitted."
+    },
+    "status": "partial",
+    "note": "passive recon: WHOIS ok, ASN skipped, CT 18 subdomains, 87 archive URLs",
+    "errors": [
+      "bgpview IP 198.18.134.181 failed: connection error: HTTPSConnectionPool(host='api.bgpview.io', port=443): Max retries exceeded with url: /ip/198.18.134.181 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connec",
+      "Wayback CDX failed: timeout after 8s",
+      "Common Crawl CC-MAIN-2025-30-index failed: HTTP 404",
+      "Common Crawl CC-MAIN-2025-18-index failed: HTTP 404"
+    ],
+    "_ct_detail": {
+      "status": "ok",
+      "subdomains": [
+        "admin.example.com",
+        "api.example.com",
+        "app.example.com",
+        "blog.example.com",
+        "cdn.example.com",
+        "dev.example.com",
+        "docs.example.com",
+        "example.com",
+        "m.example.com",
+        "mail.example.com",
+        "portal.example.com",
+        "products.example.com",
+        "staging.example.com",
+        "static.example.com",
+        "status.example.com",
+        "support.example.com",
+        "test.example.com",
+        "www.example.com"
+      ],
+      "internal_looking": [
+        "dev.example.com",
+        "staging.example.com",
+        "test.example.com"
+      ],
+      "source": "context assets (crt.sh already run)",
+      "note": "reused 18 subdomains from context assets; 3 internal-looking name(s) noted, not claimed live"
+    },
+    "_archive_sources": {
+      "wayback": "failed",
+      "commoncrawl": "failed (both indexes)",
+      "urlscan": "ok",
+      "otx": "ok"
+    }
+  },
+  "subdomains": {
+    "subdomains": [
+      "a.example.com",
+      "admin.example.com",
+      "alto.example.com",
+      "api.example.com",
+      "app.example.com",
+      "auth.example.com",
+      "bb.example.com",
+      "bitbucket.example.com",
+      "blog.example.com",
+      "cdn.example.com",
+      "cuatro.example.com",
+      "dev.example.com",
+      "docs.example.com",
+      "dos.example.com",
+      "enlaces.example.com",
+      "es.example.com",
+      "example.com",
+      "files.example.com",
+      "indexer.example.com",
+      "kc.example.com",
+      "m.example.com",
+      "mail.example.com",
+      "moonlet.example.com",
+      "nzb.example.com",
+      "ok.example.com",
+      "other.example.com",
+      "otra.example.com",
+      "path.example.com",
+      "portal.example.com",
+      "primero.example.com",
+      "products.example.com",
+      "proxy.example.com",
+      "r.example.com",
+      "s1.example.com",
+      "sec.example.com",
+      "shop.example.com",
+      "staging.example.com",
+      "static.example.com",
+      "status.example.com",
+      "support.example.com",
+      "test.example.com",
+      "tres.example.com",
+      "tv.example.com",
+      "uno.example.com",
+      "webui.example.com",
+      "www.example.com"
+    ],
+    "sources": {
+      "context_assets": 18,
+      "tools_installed": [],
+      "archive_urls": 32
+    },
+    "dns_bruteforce": {
+      "status": "skipped",
+      "labels_tried": 0,
+      "found": [],
+      "note": "Active only: run with --active"
+    },
+    "permutations": {
+      "status": "generated-only",
+      "generated": [
+        "admin-2.example.com",
+        "admin-api.example.com",
+        "admin-beta.example.com",
+        "admin-dev.example.com",
+        "admin-qa.example.com",
+        "admin-staging.example.com",
+        "admin-test.example.com",
+        "api-2.example.com",
+        "api-admin.example.com",
+        "api-api.example.com",
+        "api-app.example.com",
+        "api-beta.example.com",
+        "api-cdn.example.com",
+        "api-dev.example.com",
+        "api-mail.example.com",
+        "api-portal.example.com",
+        "api-qa.example.com",
+        "api-staging.example.com",
+        "api-support.example.com",
+        "api-test.example.com",
+        "api-www.example.com",
+        "api.admin.example.com",
+        "api.api.example.com",
+        "api.app.example.com",
+        "api.cdn.example.com",
+        "api.mail.example.com",
+        "api.portal.example.com",
+        "api.support.example.com",
+        "api.www.example.com",
+        "api2-admin.example.com",
+        "api2-api.example.com",
+        "api2-app.example.com",
+        "api2-cdn.example.com",
+        "api2-mail.example.com",
+        "api2-portal.example.com",
+        "api2-support.example.com",
+        "api2-www.example.com",
+        "api2.admin.example.com",
+        "api2.api.example.com",
+        "api2.app.example.com",
+        "api2.cdn.example.com",
+        "api2.mail.example.com",
+        "api2.portal.example.com",
+        "api2.support.example.com",
+        "api2.www.example.com",
+        "app-2.example.com",
+        "app-api.example.com",
+        "app-beta.example.com",
+        "app-dev.example.com",
+        "app-qa.example.com",
+        "app-staging.example.com",
+        "app-test.example.com",
+        "beta-admin.example.com",
+        "beta-api.example.com",
+        "beta-app.example.com",
+        "beta-cdn.example.com",
+        "beta-mail.example.com",
+        "beta-portal.example.com",
+        "beta-support.example.com",
+        "beta-www.example.com",
+        "beta.admin.example.com",
+        "beta.api.example.com",
+        "beta.app.example.com",
+        "beta.cdn.example.com",
+        "beta.mail.example.com",
+        "beta.portal.example.com",
+        "beta.support.example.com",
+        "beta.www.example.com",
+        "cdn-2.example.com",
+        "cdn-api.example.com",
+        "cdn-beta.example.com",
+        "cdn-dev.example.com",
+        "cdn-qa.example.com",
+        "cdn-staging.example.com",
+        "cdn-test.example.com",
+        "demo-admin.example.com",
+        "demo-api.example.com",
+        "demo-app.example.com",
+        "demo-cdn.example.com",
+        "demo-mail.example.com",
+        "demo-portal.example.com",
+        "demo-support.example.com",
+        "demo-www.example.com",
+        "demo.admin.example.com",
+        "demo.api.example.com",
+        "demo.app.example.com",
+        "demo.cdn.example.com",
+        "demo.mail.example.com",
+        "demo.portal.example.com",
+        "demo.support.example.com",
+        "demo.www.example.com",
+        "dev-admin.example.com",
+        "dev-api.example.com",
+        "dev-app.example.com",
+        "dev-cdn.example.com",
+        "dev-mail.example.com",
+        "dev-portal.example.com",
+        "dev-support.example.com",
+        "dev-www.example.com",
+        "dev.admin.example.com"
+      ],
+      "resolved": [],
+      "note": "permutations generated only; resolution is active-only"
+    },
+    "recursive": {
+      "status": "skipped",
+      "found": [],
+      "note": "Active only: run with --active"
+    },
+    "reverse_dns": {
+      "status": "ok",
+      "results": [
+        {
+          "ip": "198.18.134.181",
+          "hostname": "example.com"
+        }
+      ],
+      "note": "reverse DNS for 1 IP(s)"
+    },
+    "zone_transfer": {
+      "status": "skipped",
+      "result": "not attempted",
+      "note": "Active only: run with --active"
+    },
+    "vhost_bruteforce": {
+      "status": "skipped",
+      "results": [],
+      "note": "Active only: run with --active"
+    },
+    "dns_records": {
+      "A": [],
+      "AAAA": [],
+      "CNAME": [],
+      "MX": [],
+      "TXT": [],
+      "NS": [],
+      "SRV": [],
+      "_method": "dnspython"
+    },
+    "takeover_candidates": [],
+    "status": "partial",
+    "note": "18 subdomains merged from 1 source(s); brute-force skipped",
+    "errors": [
+      "no external subdomain tools installed (subfinder/amass/assetfinder/findomain/chaos)"
+    ]
+  },
+  "livehosts": {
+    "live_hosts": [
+      {
+        "host": "example.com",
+        "url": "https://example.com/",
+        "status": 200,
+        "final_url": "https://example.com/",
+        "title": "Example Domain",
+        "content_length": 577,
+        "server": "cloudflare",
+        "tech_hint": "cloudflare",
+        "error": null
+      },
+      {
+        "host": "admin.example.com",
+        "url": "https://admin.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://admin.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end cl"
+      },
+      {
+        "host": "api.example.com",
+        "url": "https://api.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://api.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clos"
+      },
+      {
+        "host": "app.example.com",
+        "url": "https://app.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://app.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clos"
+      },
+      {
+        "host": "blog.example.com",
+        "url": "https://blog.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://blog.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clo"
+      },
+      {
+        "host": "cdn.example.com",
+        "url": "https://cdn.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://cdn.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clos"
+      },
+      {
+        "host": "dev.example.com",
+        "url": "https://dev.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://dev.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clos"
+      },
+      {
+        "host": "docs.example.com",
+        "url": "https://docs.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://docs.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clo"
+      },
+      {
+        "host": "m.example.com",
+        "url": "https://m.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://m.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed"
+      },
+      {
+        "host": "mail.example.com",
+        "url": "https://mail.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://mail.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clo"
+      },
+      {
+        "host": "portal.example.com",
+        "url": "https://portal.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://portal.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end c"
+      },
+      {
+        "host": "products.example.com",
+        "url": "https://products.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://products.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end"
+      },
+      {
+        "host": "staging.example.com",
+        "url": "https://staging.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://staging.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end "
+      },
+      {
+        "host": "static.example.com",
+        "url": "https://static.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://static.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end c"
+      },
+      {
+        "host": "status.example.com",
+        "url": "https://status.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://status.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end c"
+      },
+      {
+        "host": "support.example.com",
+        "url": "https://support.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://support.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end "
+      },
+      {
+        "host": "test.example.com",
+        "url": "https://test.example.com/",
+        "status": null,
+        "final_url": null,
+        "title": "",
+        "content_length": 0,
+        "server": "",
+        "tech_hint": "",
+        "error": "connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://test.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clo"
+      },
+      {
+        "host": "www.example.com",
+        "url": "https://www.example.com/",
+        "status": 200,
+        "final_url": "https://www.example.com/",
+        "title": "Example Domain",
+        "content_length": 577,
+        "server": "cloudflare",
+        "tech_hint": "cloudflare",
+        "error": null
+      }
+    ],
+    "port_scan": {
+      "status": "skipped",
+      "tool": null,
+      "ips": [],
+      "open_ports": [],
+      "note": "Active only: run with --active"
+    },
+    "nonstandard_web_ports": {
+      "status": "skipped",
+      "candidates": [
+        {
+          "port": 8080,
+          "url": "https://example.com:8080/"
+        },
+        {
+          "port": 8443,
+          "url": "https://example.com:8443/"
+        },
+        {
+          "port": 3000,
+          "url": "https://example.com:3000/"
+        },
+        {
+          "port": 5000,
+          "url": "https://example.com:5000/"
+        },
+        {
+          "port": 8000,
+          "url": "https://example.com:8000/"
+        },
+        {
+          "port": 9000,
+          "url": "https://example.com:9000/"
+        },
+        {
+          "port": 8888,
+          "url": "https://example.com:8888/"
+        }
+      ],
+      "probed": [],
+      "note": "Active only: run with --active; candidate ports listed, not probed"
+    },
+    "screenshots": {
+      "status": "skipped",
+      "note": "Browser not requested; run with --browser for screenshots"
+    },
+    "service_banners": [],
+    "status": "partial",
+    "note": "Probed 18 host(s), 2 live; httpx not installed; built-in http_get only.",
+    "errors": [
+      "live probe failed admin.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://admin.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end cl",
+      "live probe failed api.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://api.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clos",
+      "live probe failed app.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://app.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clos",
+      "live probe failed blog.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://blog.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clo",
+      "live probe failed cdn.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://cdn.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clos",
+      "live probe failed dev.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://dev.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clos",
+      "live probe failed docs.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://docs.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clo",
+      "live probe failed m.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://m.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed",
+      "live probe failed mail.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://mail.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clo",
+      "live probe failed portal.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://portal.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end c",
+      "live probe failed products.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://products.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end",
+      "live probe failed staging.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://staging.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end ",
+      "live probe failed static.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://static.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end c",
+      "live probe failed status.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://status.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end c",
+      "live probe failed support.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://support.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end ",
+      "live probe failed test.example.com: connection error: HTTPConnectionPool(host='hatch-egress-proxy', port=3128): Max retries exceeded with url: http://test.example.com/ (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end clo"
+    ]
+  },
+  "fingerprint": {
+    "technologies": [
+      {
+        "name": "Server",
+        "version": "cloudflare",
+        "evidence": "Server: cloudflare"
+      }
+    ],
+    "security_headers": {
+      "headers": {
+        "Strict-Transport-Security": {
+          "present": false,
+          "value": ""
+        },
+        "Content-Security-Policy": {
+          "present": false,
+          "value": ""
+        },
+        "X-Frame-Options": {
+          "present": false,
+          "value": ""
+        },
+        "X-Content-Type-Options": {
+          "present": false,
+          "value": ""
+        },
+        "Referrer-Policy": {
+          "present": false,
+          "value": ""
+        },
+        "Permissions-Policy": {
+          "present": false,
+          "value": ""
+        }
+      },
+      "missing": [
+        "Strict-Transport-Security",
+        "Content-Security-Policy",
+        "X-Frame-Options",
+        "X-Content-Type-Options",
+        "Referrer-Policy",
+        "Permissions-Policy"
+      ]
+    },
+    "cookies": [],
+    "waf_cdn": [
+      {
+        "name": "Cloudflare",
+        "evidence": "header matches cf-ray"
+      }
+    ],
+    "origin_ip_hints": [
+      "Historical DNS is a manual check: SecurityTrails, ViewDNS.info, DNS History / dnsdumpster for example.com (recorded query only, not run here)",
+      "Certificate SANs from context: example.com",
+      "favicon.ico md5 fd99df0d4f6a7f085a21af760f70facb (hash only; not queried against any hash service)"
+    ],
+    "js_library_cves": [],
+    "login_panels": [
+      {
+        "url": "https://example.com/login",
+        "status": 404,
+        "error": null
+      },
+      {
+        "url": "https://example.com/admin",
+        "status": 404,
+        "error": null
+      },
+      {
+        "url": "https://example.com/wp-admin",
+        "status": 404,
+        "error": null
+      },
+      {
+        "url": "https://example.com/console",
+        "status": 404,
+        "error": null
+      },
+      {
+        "url": "https://example.com/jira",
+        "status": 404,
+        "error": null
+      },
+      {
+        "url": "https://example.com/gitlab",
+        "status": 404,
+        "error": null
+      },
+      {
+        "url": "https://example.com/grafana",
+        "status": 404,
+        "error": null
+      },
+      {
+        "url": "https://example.com/dashboard",
+        "status": 404,
+        "error": null
+      }
+    ],
+    "status": "ok",
+    "note": "Found 1 technologie(s), 6 security header(s) missing, 1 WAF/CDN signal(s), 0 JS library CVE(s), 8 login panel(s) probed.",
+    "errors": [],
+    "js_libraries": []
+  },
+  "content": {
+    "standard_files": [
+      {
+        "path": "/robots.txt",
+        "url": "https://example.com/robots.txt",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      },
+      {
+        "path": "/sitemap.xml",
+        "url": "https://example.com/sitemap.xml",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      },
+      {
+        "path": "/.well-known/security.txt",
+        "url": "https://example.com/.well-known/security.txt",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      },
+      {
+        "path": "/.well-known/",
+        "url": "https://example.com/.well-known/",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      },
+      {
+        "path": "/security.txt",
+        "url": "https://example.com/security.txt",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      },
+      {
+        "path": "/crossdomain.xml",
+        "url": "https://example.com/crossdomain.xml",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      },
+      {
+        "path": "/humans.txt",
+        "url": "https://example.com/humans.txt",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      }
+    ],
+    "crawled_urls": [
+      "https://example.com/"
+    ],
+    "historical_urls": [],
+    "dir_bruteforce": {
+      "status": "skipped",
+      "found": [],
+      "note": "Active only: run with --active"
+    },
+    "sensitive_files": [
+      {
+        "path": "/.git/HEAD",
+        "url": "https://example.com/.git/HEAD",
+        "status": 404,
+        "content_length": 577,
+        "error": null,
+        "exposed_candidate": false
+      },
+      {
+        "path": "/.env",
+        "url": "https://example.com/.env",
+        "status": 404,
+        "content_length": 577,
+        "error": null,
+        "exposed_candidate": false
+      },
+      {
+        "path": "/.svn/entries",
+        "url": "https://example.com/.svn/entries",
+        "status": 404,
+        "content_length": 577,
+        "error": null,
+        "exposed_candidate": false
+      },
+      {
+        "path": "/.DS_Store",
+        "url": "https://example.com/.DS_Store",
+        "status": 404,
+        "content_length": 577,
+        "error": null,
+        "exposed_candidate": false
+      },
+      {
+        "path": "/config.json",
+        "url": "https://example.com/config.json",
+        "status": 404,
+        "content_length": 577,
+        "error": null,
+        "exposed_candidate": false
+      },
+      {
+        "path": "/backup.sql",
+        "url": "https://example.com/backup.sql",
+        "status": 404,
+        "content_length": 577,
+        "error": null,
+        "exposed_candidate": false
+      },
+      {
+        "path": "/phpinfo.php",
+        "url": "https://example.com/phpinfo.php",
+        "status": 404,
+        "content_length": 577,
+        "error": null,
+        "exposed_candidate": false
+      },
+      {
+        "path": "/web.config",
+        "url": "https://example.com/web.config",
+        "status": 404,
+        "content_length": 577,
+        "error": null,
+        "exposed_candidate": false
+      },
+      {
+        "path": "/.git/config",
+        "url": "https://example.com/.git/config",
+        "status": 404,
+        "content_length": 577,
+        "error": null,
+        "exposed_candidate": false
+      },
+      {
+        "path": "/.htaccess",
+        "url": "https://example.com/.htaccess",
+        "status": 404,
+        "content_length": 577,
+        "error": null,
+        "exposed_candidate": false
+      },
+      {
+        "path": "/wp-config.php.bak",
+        "url": "https://example.com/wp-config.php.bak",
+        "status": 404,
+        "content_length": 577,
+        "error": null,
+        "exposed_candidate": false
+      },
+      {
+        "path": "/database.sql",
+        "url": "https://example.com/database.sql",
+        "status": 404,
+        "content_length": 577,
+        "error": null,
+        "exposed_candidate": false
+      }
+    ],
+    "debug_admin_paths": [
+      {
+        "path": "/admin",
+        "url": "https://example.com/admin",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      },
+      {
+        "path": "/console",
+        "url": "https://example.com/console",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      },
+      {
+        "path": "/actuator",
+        "url": "https://example.com/actuator",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      },
+      {
+        "path": "/actuator/health",
+        "url": "https://example.com/actuator/health",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      },
+      {
+        "path": "/debug",
+        "url": "https://example.com/debug",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      },
+      {
+        "path": "/server-status",
+        "url": "https://example.com/server-status",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      },
+      {
+        "path": "/swagger",
+        "url": "https://example.com/swagger",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      },
+      {
+        "path": "/swagger-ui",
+        "url": "https://example.com/swagger-ui",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      },
+      {
+        "path": "/graphql",
+        "url": "https://example.com/graphql",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      },
+      {
+        "path": "/api/docs",
+        "url": "https://example.com/api/docs",
+        "status": 404,
+        "content_length": 577,
+        "error": null
+      }
+    ],
+    "backup_candidates": {
+      "status": "skipped",
+      "candidates": [
+        "/index.php.bak",
+        "/index.php.old",
+        "/index.php~",
+        "/index.php.swp",
+        "/index.php.zip",
+        "/index.php.tar.gz",
+        "/index.php.orig",
+        "/index.php.save",
+        "/index.html.bak",
+        "/index.html.old",
+        "/index.html~",
+        "/index.html.swp",
+        "/index.html.zip",
+        "/index.html.tar.gz",
+        "/index.html.orig",
+        "/index.html.save",
+        "/wp-config.php.bak",
+        "/wp-config.php.old",
+        "/wp-config.php~",
+        "/wp-config.php.swp",
+        "/wp-config.php.zip",
+        "/wp-config.php.tar.gz",
+        "/wp-config.php.orig",
+        "/wp-config.php.save",
+        "/config.php.bak",
+        "/config.php.old",
+        "/config.php~",
+        "/config.php.swp",
+        "/config.php.zip",
+        "/config.php.tar.gz",
+        "/config.php.orig",
+        "/config.php.save",
+        "/.env.bak",
+        "/.env.old",
+        "/.env~",
+        "/.env.swp",
+        "/.env.zip",
+        "/.env.tar.gz",
+        "/.env.orig",
+        "/.env.save",
+        "/database.sql.bak",
+        "/database.sql.old",
+        "/database.sql~",
+        "/database.sql.swp",
+        "/database.sql.zip",
+        "/database.sql.tar.gz",
+        "/database.sql.orig",
+        "/database.sql.save"
+      ],
+      "checked": [],
+      "note": "Active only: run with --active; candidate list only, not probed"
+    },
+    "bypass_candidates": [],
+    "recursive": {
+      "status": "skipped",
+      "found": [],
+      "note": "Active only: run with --active"
+    },
+    "status": "ok",
+    "note": "no katana/hakrawler/gospider installed; reused 1 crawled URL(s) from context; waybackurls/gau not installed; skipped; 7 standard file(s), 12 sensitive file(s), 10 debug path(s), 0 bypass candidate(s).",
+    "errors": []
+  },
+  "apidiscovery": {
+    "openapi_docs": [],
+    "graphql": {
+      "endpoints": [
+        {
+          "url": "https://example.com/graphql",
+          "status": 404,
+          "error": null,
+          "note": "GraphQL endpoint candidate, status 404 on GET probe"
+        },
+        {
+          "url": "https://example.com/api/graphql",
+          "status": 404,
+          "error": null,
+          "note": "GraphQL endpoint candidate, status 404 on GET probe"
+        },
+        {
+          "url": "https://example.com/graphiql",
+          "status": 404,
+          "error": null,
+          "note": "GraphQL endpoint candidate, status 404 on GET probe"
+        }
+      ],
+      "introspection": {
+        "status": "skipped",
+        "note": "Active only: run with --active"
+      }
+    },
+    "api_versions": [
+      {
+        "path": "/v1/",
+        "url": "https://example.com/v1/",
+        "status": 404,
+        "error": null,
+        "note": ""
+      },
+      {
+        "path": "/v2/",
+        "url": "https://example.com/v2/",
+        "status": 404,
+        "error": null,
+        "note": ""
+      },
+      {
+        "path": "/v3/",
+        "url": "https://example.com/v3/",
+        "status": 404,
+        "error": null,
+        "note": ""
+      },
+      {
+        "path": "/internal/",
+        "url": "https://example.com/internal/",
+        "status": 404,
+        "error": null,
+        "note": ""
+      },
+      {
+        "path": "/api/v1/",
+        "url": "https://example.com/api/v1/",
+        "status": 404,
+        "error": null,
+        "note": ""
+      },
+      {
+        "path": "/api/v2/",
+        "url": "https://example.com/api/v2/",
+        "status": 404,
+        "error": null,
+        "note": ""
+      }
+    ],
+    "postman": {
+      "status": "skipped",
+      "note": "No public Postman collection URL found"
+    },
+    "mobile_endpoints": {
+      "status": "manual",
+      "note": "Decompile the APK/IPA and capture traffic manually; no mobile binary was available to this tool."
+    },
+    "websocket_endpoints": [],
+    "status": "ok",
+    "note": "Found 0 OpenAPI doc(s), 3 GraphQL endpoint candidate(s), 6 API version probe(s), 0 WebSocket endpoint(s).",
+    "errors": []
+  },
+  "jsanalysis": {
+    "js_files": [],
+    "source_maps": [],
+    "hidden_endpoints": [],
+    "routes": [],
+    "params": {},
+    "secret_hits": [],
+    "role_checks": [],
+    "feature_flags": [],
+    "hidden_admin_functions": [],
+    "status": "partial",
+    "note": "No JS files collected from homepage or context; 0 JS files fetched (0 chunks), 0 hidden endpoints, 0 secret hits, 0 source maps found",
+    "errors": []
+  },
+  "params": {
+    "hidden_params": [],
+    "forms": [],
+    "hidden_inputs": [],
+    "cookies": [],
+    "custom_headers": [],
+    "upload_search_redirect_params": [],
+    "input_points": [],
+    "param_fuzz": {
+      "status": "skipped",
+      "note": "Active only with Arjun/x8 installed, or not active"
+    },
+    "status": "ok",
+    "note": "0 hidden params, 0 forms, 0 hidden inputs, 0 input points; param fuzzing skipped",
+    "errors": []
+  },
+  "authmap": {
+    "auth_flows": [
+      {
+        "path": "/login",
+        "url": "https://example.com/login",
+        "status": 404,
+        "title": "Example Domain"
+      },
+      {
+        "path": "/register",
+        "url": "https://example.com/register",
+        "status": 404,
+        "title": "Example Domain"
+      },
+      {
+        "path": "/signup",
+        "url": "https://example.com/signup",
+        "status": 404,
+        "title": "Example Domain"
+      },
+      {
+        "path": "/forgot-password",
+        "url": "https://example.com/forgot-password",
+        "status": 404,
+        "title": "Example Domain"
+      },
+      {
+        "path": "/reset-password",
+        "url": "https://example.com/reset-password",
+        "status": 404,
+        "title": "Example Domain"
+      },
+      {
+        "path": "/mfa",
+        "url": "https://example.com/mfa",
+        "status": 404,
+        "title": "Example Domain"
+      },
+      {
+        "path": "/2fa",
+        "url": "https://example.com/2fa",
+        "status": 404,
+        "title": "Example Domain"
+      },
+      {
+        "path": "/sso",
+        "url": "https://example.com/sso",
+        "status": 404,
+        "title": "Example Domain"
+      },
+      {
+        "path": "/oauth",
+        "url": "https://example.com/oauth",
+        "status": 404,
+        "title": "Example Domain"
+      },
+      {
+        "path": "/auth",
+        "url": "https://example.com/auth",
+        "status": 404,
+        "title": "Example Domain"
+      },
+      {
+        "path": "/login/oauth",
+        "url": "https://example.com/login/oauth",
+        "status": 404,
+        "title": "Example Domain"
+      },
+      {
+        "path": "/saml",
+        "url": "https://example.com/saml",
+        "status": 404,
+        "title": "Example Domain"
+      },
+      {
+        "path": "/.well-known/openid-configuration",
+        "url": "https://example.com/.well-known/openid-configuration",
+        "status": 404,
+        "title": "Example Domain"
+      }
+    ],
+    "roles": [],
+    "session": {
+      "cookies": [],
+      "token_type": "not observed",
+      "jwt": null,
+      "note": "No session token observed in homepage headers or JS."
+    },
+    "business_flows": [
+      {
+        "flow": "payments",
+        "endpoints": [],
+        "note": "not observed"
+      },
+      {
+        "flow": "invitations",
+        "endpoints": [],
+        "note": "not observed"
+      },
+      {
+        "flow": "file_sharing",
+        "endpoints": [],
+        "note": "not observed"
+      },
+      {
+        "flow": "registration",
+        "endpoints": [],
+        "note": "not observed"
+      },
+      {
+        "flow": "password_reset",
+        "endpoints": [],
+        "note": "not observed"
+      }
+    ],
+    "status": "ok",
+    "note": "13 auth endpoints probed, 0 roles recorded, 0 session cookies, 0 business flows with endpoint evidence",
+    "errors": []
+  },
+  "cloud": {
+    "bucket_candidates": [
+      {
+        "name": "example.com",
+        "provider": "aws-s3",
+        "url": "https://example.com.s3.amazonaws.com/",
+        "status": null,
+        "evidence": "HEAD failed: RemoteDisconnected: Remote end closed connection without response",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example.com",
+        "provider": "gcp-storage",
+        "url": "https://example.com.storage.googleapis.com/",
+        "status": null,
+        "evidence": "HEAD failed: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'example.com.storage.googleapis.com'. (_ssl.c:1000)>",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example.com",
+        "provider": "azure-blob",
+        "url": "https://example.com.blob.core.windows.net/",
+        "status": null,
+        "evidence": "HEAD failed: RemoteDisconnected: Remote end closed connection without response",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example",
+        "provider": "aws-s3",
+        "url": "https://example.s3.amazonaws.com/",
+        "status": 403,
+        "evidence": "HEAD returned HTTP 403",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example",
+        "provider": "gcp-storage",
+        "url": "https://example.storage.googleapis.com/",
+        "status": 403,
+        "evidence": "HEAD returned HTTP 403",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example",
+        "provider": "azure-blob",
+        "url": "https://example.blob.core.windows.net/",
+        "status": null,
+        "evidence": "HEAD failed: RemoteDisconnected: Remote end closed connection without response",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example.com-assets",
+        "provider": "aws-s3",
+        "url": "https://example.com-assets.s3.amazonaws.com/",
+        "status": null,
+        "evidence": "HEAD failed: RemoteDisconnected: Remote end closed connection without response",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example.com-assets",
+        "provider": "gcp-storage",
+        "url": "https://example.com-assets.storage.googleapis.com/",
+        "status": null,
+        "evidence": "HEAD failed: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'example.com-assets.storage.googleapis.com'. (_ssl.c:1000)>",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example.com-assets",
+        "provider": "azure-blob",
+        "url": "https://example.com-assets.blob.core.windows.net/",
+        "status": null,
+        "evidence": "HEAD failed: RemoteDisconnected: Remote end closed connection without response",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example-assets",
+        "provider": "aws-s3",
+        "url": "https://example-assets.s3.amazonaws.com/",
+        "status": 404,
+        "evidence": "HEAD returned HTTP 404",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example-assets",
+        "provider": "gcp-storage",
+        "url": "https://example-assets.storage.googleapis.com/",
+        "status": 404,
+        "evidence": "HEAD returned HTTP 404",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example-assets",
+        "provider": "azure-blob",
+        "url": "https://example-assets.blob.core.windows.net/",
+        "status": null,
+        "evidence": "HEAD failed: RemoteDisconnected: Remote end closed connection without response",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example.com-static",
+        "provider": "aws-s3",
+        "url": "https://example.com-static.s3.amazonaws.com/",
+        "status": null,
+        "evidence": "HEAD failed: RemoteDisconnected: Remote end closed connection without response",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example.com-static",
+        "provider": "gcp-storage",
+        "url": "https://example.com-static.storage.googleapis.com/",
+        "status": null,
+        "evidence": "HEAD failed: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'example.com-static.storage.googleapis.com'. (_ssl.c:1000)>",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example.com-static",
+        "provider": "azure-blob",
+        "url": "https://example.com-static.blob.core.windows.net/",
+        "status": null,
+        "evidence": "HEAD failed: RemoteDisconnected: Remote end closed connection without response",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example-static",
+        "provider": "aws-s3",
+        "url": "https://example-static.s3.amazonaws.com/",
+        "status": 403,
+        "evidence": "HEAD returned HTTP 403",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example-static",
+        "provider": "gcp-storage",
+        "url": "https://example-static.storage.googleapis.com/",
+        "status": 404,
+        "evidence": "HEAD returned HTTP 404",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example-static",
+        "provider": "azure-blob",
+        "url": "https://example-static.blob.core.windows.net/",
+        "status": null,
+        "evidence": "HEAD failed: RemoteDisconnected: Remote end closed connection without response",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example.com-backup",
+        "provider": "aws-s3",
+        "url": "https://example.com-backup.s3.amazonaws.com/",
+        "status": null,
+        "evidence": "HEAD failed: RemoteDisconnected: Remote end closed connection without response",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example.com-backup",
+        "provider": "gcp-storage",
+        "url": "https://example.com-backup.storage.googleapis.com/",
+        "status": null,
+        "evidence": "HEAD failed: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'example.com-backup.storage.googleapis.com'. (_ssl.c:1000)>",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example.com-backup",
+        "provider": "azure-blob",
+        "url": "https://example.com-backup.blob.core.windows.net/",
+        "status": null,
+        "evidence": "HEAD failed: RemoteDisconnected: Remote end closed connection without response",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example-backup",
+        "provider": "aws-s3",
+        "url": "https://example-backup.s3.amazonaws.com/",
+        "status": 403,
+        "evidence": "HEAD returned HTTP 403",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example-backup",
+        "provider": "gcp-storage",
+        "url": "https://example-backup.storage.googleapis.com/",
+        "status": 403,
+        "evidence": "HEAD returned HTTP 403",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      },
+      {
+        "name": "example-backup",
+        "provider": "azure-blob",
+        "url": "https://example-backup.blob.core.windows.net/",
+        "status": null,
+        "evidence": "HEAD failed: RemoteDisconnected: Remote end closed connection without response",
+        "open": false,
+        "note": "HEAD only; not claimed open (a 200 alone is not a readable listing)"
+      }
+    ],
+    "cloud_ip_ranges": {
+      "status": "manual",
+      "note": "Cloud IP ranges are not downloaded in a passive run; check the public range files manually if the target is known to run on a cloud.",
+      "urls": {
+        "aws": "https://ip-ranges.amazonaws.com/ip-ranges.json",
+        "azure": "https://download.microsoft.com/download/7/1/D/71D86715-5596-4529-9B13-DA13A5DE5B63/ServiceTags_Public_20250101.json",
+        "gcp": "https://www.gstatic.com/ipranges/cloud.json"
+      }
+    },
+    "third_party_services": [],
+    "cors": {
+      "allow_origin": "",
+      "allow_credentials": "",
+      "note": "No CORS headers observed in homepage response."
+    },
+    "storage_links": [],
+    "status": "partial",
+    "note": "24 bucket HEAD checks, 0 third-party services detected, 0 storage links found",
+    "errors": [
+      "bucket HEAD failed https://example.com.s3.amazonaws.com/: RemoteDisconnected: Remote end closed connection without response",
+      "bucket HEAD failed https://example.com.storage.googleapis.com/: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'example.com.storage.googleapis.com'. (_ssl.c:1000)>",
+      "bucket HEAD failed https://example.com.blob.core.windows.net/: RemoteDisconnected: Remote end closed connection without response",
+      "bucket HEAD failed https://example.blob.core.windows.net/: RemoteDisconnected: Remote end closed connection without response",
+      "bucket HEAD failed https://example.com-assets.s3.amazonaws.com/: RemoteDisconnected: Remote end closed connection without response",
+      "bucket HEAD failed https://example.com-assets.storage.googleapis.com/: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'example.com-assets.storage.googleapis.com'. (_ssl.c:1000)>",
+      "bucket HEAD failed https://example.com-assets.blob.core.windows.net/: RemoteDisconnected: Remote end closed connection without response",
+      "bucket HEAD failed https://example-assets.blob.core.windows.net/: RemoteDisconnected: Remote end closed connection without response",
+      "bucket HEAD failed https://example.com-static.s3.amazonaws.com/: RemoteDisconnected: Remote end closed connection without response",
+      "bucket HEAD failed https://example.com-static.storage.googleapis.com/: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'example.com-static.storage.googleapis.com'. (_ssl.c:1000)>",
+      "bucket HEAD failed https://example.com-static.blob.core.windows.net/: RemoteDisconnected: Remote end closed connection without response",
+      "bucket HEAD failed https://example-static.blob.core.windows.net/: RemoteDisconnected: Remote end closed connection without response",
+      "bucket HEAD failed https://example.com-backup.s3.amazonaws.com/: RemoteDisconnected: Remote end closed connection without response",
+      "bucket HEAD failed https://example.com-backup.storage.googleapis.com/: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'example.com-backup.storage.googleapis.com'. (_ssl.c:1000)>",
+      "bucket HEAD failed https://example.com-backup.blob.core.windows.net/: RemoteDisconnected: Remote end closed connection without response",
+      "bucket HEAD failed https://example-backup.blob.core.windows.net/: RemoteDisconnected: Remote end closed connection without response"
+    ]
+  },
+  "emaildns": {
+    "spf": {
+      "status": "missing",
+      "record": "",
+      "includes": [],
+      "mechanisms": [],
+      "all_mechanism": "",
+      "note": "no SPF record found",
+      "method": "dnspython"
+    },
+    "dkim": {
+      "status": "missing",
+      "selectors": {
+        "default": {
+          "found": false,
+          "record": "",
+          "note": "no DKIM TXT record for this selector"
+        },
+        "google": {
+          "found": false,
+          "record": "",
+          "note": "no DKIM TXT record for this selector"
+        },
+        "selector1": {
+          "found": false,
+          "record": "",
+          "note": "no DKIM TXT record for this selector"
+        },
+        "selector2": {
+          "found": false,
+          "record": "",
+          "note": "no DKIM TXT record for this selector"
+        },
+        "k1": {
+          "found": false,
+          "record": "",
+          "note": "no DKIM TXT record for this selector"
+        },
+        "mail": {
+          "found": false,
+          "record": "",
+          "note": "no DKIM TXT record for this selector"
+        }
+      },
+      "method": "dnspython",
+      "note": "no DKIM record found for common selectors"
+    },
+    "dmarc": {
+      "status": "missing",
+      "record": "",
+      "policy": "",
+      "rua": "",
+      "pct": "",
+      "note": "no DMARC record found",
+      "method": "dnspython"
+    },
+    "mx": {
+      "status": "missing",
+      "records": [],
+      "providers": [],
+      "method": "dnspython",
+      "note": "no MX records found"
+    },
+    "mail_subdomains": {
+      "status": "ok",
+      "results": [
+        {
+          "host": "mail.example.com",
+          "live": true,
+          "ips": [
+            "198.18.134.185"
+          ]
+        },
+        {
+          "host": "webmail.example.com",
+          "live": true,
+          "ips": [
+            "198.18.134.194"
+          ]
+        },
+        {
+          "host": "autodiscover.example.com",
+          "live": true,
+          "ips": [
+            "198.18.134.195"
+          ]
+        },
+        {
+          "host": "smtp.example.com",
+          "live": true,
+          "ips": [
+            "198.18.134.196"
+          ]
+        },
+        {
+          "host": "imap.example.com",
+          "live": true,
+          "ips": [
+            "198.18.134.197"
+          ]
+        },
+        {
+          "host": "pop.example.com",
+          "live": true,
+          "ips": [
+            "198.18.134.198"
+          ]
+        },
+        {
+          "host": "mx.example.com",
+          "live": true,
+          "ips": [
+            "198.18.134.199"
+          ]
+        },
+        {
+          "host": "exchange.example.com",
+          "live": true,
+          "ips": [
+            "198.18.134.200"
+          ]
+        },
+        {
+          "host": "owa.example.com",
+          "live": true,
+          "ips": [
+            "198.18.134.201"
+          ]
+        }
+      ],
+      "method": "socket resolve",
+      "note": "9 of 9 mail subdomains resolve"
+    },
+    "status": "partial",
+    "note": "SPF missing, DKIM missing, DMARC missing, MX 0 record(s)",
+    "errors": []
+  },
+  "expand": {
+    "related_domains": {
+      "status": "partial",
+      "domains": [],
+      "sources": {
+        "cert_sans": 1,
+        "rdap_org": ""
+      },
+      "note": "no related domains found in cert SANs/org fields in context"
+    },
+    "other_tlds": {
+      "status": "ok",
+      "results": [
+        {
+          "host": "example.net",
+          "live": true,
+          "ips": [
+            "198.18.134.202"
+          ]
+        },
+        {
+          "host": "example.org",
+          "live": true,
+          "ips": [
+            "198.18.134.203"
+          ]
+        },
+        {
+          "host": "example.io",
+          "live": true,
+          "ips": [
+            "198.18.134.204"
+          ]
+        },
+        {
+          "host": "example.co",
+          "live": true,
+          "ips": [
+            "198.18.134.205"
+          ]
+        },
+        {
+          "host": "example.app",
+          "live": true,
+          "ips": [
+            "198.18.134.206"
+          ]
+        },
+        {
+          "host": "example.dev",
+          "live": true,
+          "ips": [
+            "198.18.134.207"
+          ]
+        },
+        {
+          "host": "example.ai",
+          "live": true,
+          "ips": [
+            "198.18.134.208"
+          ]
+        },
+        {
+          "host": "example.uk",
+          "live": true,
+          "ips": [
+            "198.18.134.209"
+          ]
+        },
+        {
+          "host": "example.com.au",
+          "live": true,
+          "ips": [
+            "198.18.134.210"
+          ]
+        },
+        {
+          "host": "example.de",
+          "live": true,
+          "ips": [
+            "198.18.134.211"
+          ]
+        },
+        {
+          "host": "example.fr",
+          "live": true,
+          "ips": [
+            "198.18.134.212"
+          ]
+        },
+        {
+          "host": "example.in",
+          "live": true,
+          "ips": [
+            "198.18.134.213"
+          ]
+        }
+      ],
+      "note": "12 of 12 other-TLD variants resolve"
+    },
+    "analytics_ids": {
+      "status": "ok",
+      "ids": [],
+      "note": "0 analytics ID(s) found in homepage text; not queried against any related-sites service"
+    },
+    "favicon_hash": {
+      "status": "skipped",
+      "md5": "",
+      "url": "https://example.com/favicon.ico",
+      "note": "favicon.ico returned HTTP 404"
+    },
+    "acquisitions": {
+      "status": "manual",
+      "note": "Check company filings / press releases manually; no automated source was queried.",
+      "subsidiary_keywords_in_homepage": []
+    },
+    "status": "ok",
+    "note": "related 0, other-TLD live 12/12, analytics IDs 0",
+    "errors": []
+  },
+  "monitor": {
+    "pipeline": [
+      {
+        "step": "scope",
+        "status": {
+          "status": "ok",
+          "note": "completed",
+          "elapsed_seconds": 0.0
+        }
+      },
+      {
+        "step": "assets",
+        "status": {
+          "status": "partial",
+          "note": "completed (partial)",
+          "elapsed_seconds": 6.7
+        }
+      },
+      {
+        "step": "jsapi",
+        "status": {
+          "status": "ok",
+          "note": "completed",
+          "elapsed_seconds": 2.2
+        }
+      },
+      {
+        "step": "urls",
+        "status": {
+          "status": "partial",
+          "note": "completed (partial)",
+          "elapsed_seconds": 18.5
+        }
+      },
+      {
+        "step": "business",
+        "status": {
+          "status": "ok",
+          "note": "completed",
+          "elapsed_seconds": 0.0
+        }
+      },
+      {
+        "step": "ranking",
+        "status": {
+          "status": "ok",
+          "note": "0 lead(s) ranked"
+        }
+      },
+      {
+        "step": "duplicates",
+        "status": {
+          "status": "partial",
+          "note": "completed (partial)",
+          "elapsed_seconds": 0.8
+        }
+      },
+      {
+        "step": "coverage",
+        "status": {
+          "status": "ok",
+          "note": "overall coverage 50.0%"
+        }
+      },
+      {
+        "step": "subdomains",
+        "status": {
+          "status": "partial",
+          "note": "completed (partial)",
+          "elapsed_seconds": 0.1
+        }
+      },
+      {
+        "step": "jsanalysis",
+        "status": {
+          "status": "partial",
+          "note": "completed (partial)",
+          "elapsed_seconds": 0.0
+        }
+      },
+      {
+        "step": "params",
+        "status": {
+          "status": "ok",
+          "note": "completed",
+          "elapsed_seconds": 0.0
+        }
+      },
+      {
+        "step": "authmap",
+        "status": {
+          "status": "ok",
+          "note": "completed",
+          "elapsed_seconds": 17.5
+        }
+      },
+      {
+        "step": "fingerprint",
+        "status": {
+          "status": "ok",
+          "note": "completed",
+          "elapsed_seconds": 18.4
+        }
+      },
+      {
+        "step": "emaildns",
+        "status": {
+          "status": "partial",
+          "note": "completed (partial)",
+          "elapsed_seconds": 0.0
+        }
+      },
+      {
+        "step": "apidiscovery",
+        "status": {
+          "status": "ok",
+          "note": "completed",
+          "elapsed_seconds": 19.2
+        }
+      },
+      {
+        "step": "livehosts",
+        "status": {
+          "status": "partial",
+          "note": "completed (partial)",
+          "elapsed_seconds": 19.6
+        }
+      },
+      {
+        "step": "expand",
+        "status": {
+          "status": "ok",
+          "note": "completed",
+          "elapsed_seconds": 1.5
+        }
+      },
+      {
+        "step": "content",
+        "status": {
+          "status": "ok",
+          "note": "completed",
+          "elapsed_seconds": 22.7
+        }
+      },
+      {
+        "step": "passive",
+        "status": {
+          "status": "partial",
+          "note": "completed (partial)",
+          "elapsed_seconds": 30.8
+        }
+      },
+      {
+        "step": "cloud",
+        "status": {
+          "status": "partial",
+          "note": "completed (partial)",
+          "elapsed_seconds": 17.6
+        }
+      }
+    ],
+    "run_history": {
+      "domain": "example.com",
+      "generated_utc": "2026-11-21 09:06:01",
+      "endpoints": 0,
+      "subdomains": 18,
+      "leads": 0,
+      "coverage": 50.0
+    },
+    "output_folder": "/tmp/reconone-screenshot",
+    "report_path": "",
+    "alerts": [],
+    "alert_rules": [
+      "new subdomain",
+      "new port",
+      "new endpoint",
+      "changed page"
+    ],
+    "frameworks": {
+      "status": "manual",
+      "note": "ReconOne chains its own modules in one pipeline; external frameworks (ReconFTW, Osmedeus, Axiom) are optional wrappers, not required."
+    },
+    "status": "ok",
+    "note": "No previous run to compare; run again with --diff-against to get alerts.",
+    "errors": []
+  },
+  "run_history": [
+    {
+      "domain": "example.com",
+      "generated_utc": "2026-11-21 09:06:01",
+      "endpoints": 0,
+      "subdomains": 18,
+      "leads": 0,
+      "coverage": 50.0
+    }
+  ]
+}

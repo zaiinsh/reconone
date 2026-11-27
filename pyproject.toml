@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reconone"
+version = "1.2.0"
+description = "ReconOne: deep passive recon, first step of a professional pentest"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = ["requests>=2.28", "reportlab>=3.6", "dnspython>=2.4"]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.40"]
+
+[project.scripts]
+reconone = "reconone.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["reconone*"]
